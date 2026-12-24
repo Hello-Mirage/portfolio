@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --background: #2b1c26;
+  --foreground: #faf3e0;
+  --ink: #0a0a0c;
+  --accent: #facc15;
+  --accent-orange: #f97316;
+  --accent-crimson: #dc2626;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Space Grotesk", "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: #2b1c26;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Bold graphic-novel scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141016;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #facc15;
+  border: 2px solid #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}
+
+/* Subtle inked comic panel frame & halftone dots */
+.comic-panel {
+  border: 2.5px solid #0a0a0c;
+  box-shadow: 5px 5px 0px #0a0a0c;
+}
+
+.comic-panel-sm {
+  border: 2px solid #0a0a0c;
+  box-shadow: 3px 3px 0px #0a0a0c;
+}
+
+.comic-halftone {
+  background-image: radial-gradient(rgba(10, 10, 12, 0.24) 1.4px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+.comic-text-shadow {
+  text-shadow: 3px 3px 0px #0a0a0c, -1px -1px 0px #0a0a0c, 1px -1px 0px #0a0a0c, -1px 1px 0px #0a0a0c;
+}
+
+/* Warm inked cinematic vignette */
+.cinematic-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(22, 12, 16, 0.34) 84%,
+    rgba(10, 8, 11, 0.72) 100%
+  );
+}
+
+@keyframes pulseLine {
+  0%,
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: pulseLine 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes subtleGlow {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-subtle-glow {
+  animation: subtleGlow 2.2s ease-in-out infinite;
+}
